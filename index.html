@@ -690,10 +690,173 @@
         letter-spacing: 1px;
       }
 
+/* =========================================
+   SECCIÓN PRÓXIMO DISCO (EN GRABACIÓN)
+   ========================================= */
+.album-promo-section {
+  margin: 50px 0 60px;
+}
+
+.album-card {
+  background: linear-gradient(135deg, #161413 0%, #0e0d0c 100%);
+  border: 2px solid var(--orange);
+  border-radius: 8px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 35px;
+  align-items: center;
+  box-shadow: 0 12px 35px rgba(235, 68, 38, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Vinilo giratorio */
+.vinyl-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 0%, #1a1817 28%, #0a0909 30%, #1c1a19 45%, #0a0909 47%, #181615 65%, #090808 100%);
+  border: 2px solid #2e2a27;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin-vinyl 14s linear infinite;
+}
+
+.vinyl-label {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid #0b0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Anton', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: #fff;
+  position: relative;
+}
+
+.vinyl-label::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #0b0a0a;
+  border-radius: 50%;
+  position: absolute;
+}
+
+@keyframes spin-vinyl {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(235, 68, 38, 0.15);
+  border: 1px solid var(--orange);
+  color: var(--orange-bright);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  padding: 5px 14px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--orange);
+  animation: blink-rec 1.2s infinite ease-in-out;
+}
+
+@keyframes blink-rec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.album-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.6rem;
+  letter-spacing: 1.5px;
+  line-height: 1.05;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.album-desc {
+  color: #cfc9c2;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  max-width: 600px;
+}
+
+.album-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.album-tag {
+  background: #1f1c1a;
+  border: 1px solid #332e2b;
+  color: var(--text-muted);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+
+
       /* =========================================
        REGLAS EXCLUSIVAS PARA MÓVIL (PANTALLAS <= 768px)
        ========================================= */
       @media (max-width: 768px) {
+
+.album-card {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+    padding: 25px 18px !important;
+    gap: 22px !important;
+  }
+
+  .vinyl-wrap {
+    width: 160px !important;
+    height: 160px !important;
+  }
+
+  .album-title {
+    font-size: 2rem !important;
+  }
+
+  .album-meta-tags {
+    justify-content: center !important;
+  }
+
         .glow-overlay {
           display: none !important;
         }
@@ -845,6 +1008,7 @@
     <nav>
       <a href="#" class="logo">NORAH </a>
             <ul class="nav-links">
+              <li><a href="#nuevo-disco">Nuevo Disco</a></li>
         <li><a href="#conciertos">Conciertos</a></li>
         <li><a href="#repertorio">Repertorio</a></li>
         <li><a href="#contratacion">Contratación</a></li>
@@ -871,6 +1035,50 @@
         <a href="#contratacion" class="btn btn-secondary">CONTRATAR</a>
       </div>
     </header>
+
+<!-- PRÓXIMO DISCO (EN GRABACIÓN) -->
+<section id="nuevo-disco" class="album-promo-section">
+  <div class="album-card">
+    
+    <!-- VINILO GIRATORIO -->
+    <div class="vinyl-wrap">
+      <div class="vinyl-disc">
+        <div class="vinyl-label"></div>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL DISCO -->
+    <div>
+      <div class="rec-badge">
+        <span class="rec-dot"></span> EN EL ESTUDIO • GRABANDO
+      </div>
+      
+      <h2 class="album-title">PRÓXIMO DISCO EN CAMINO</h2>
+      
+      <p class="album-desc">
+        Estamos en el estudio dando forma a nuestros propios temas. Muy pronto primeros adelantos, SÍGUENOS EN INSTAGRAM PARA NO PERDERTE NADA.
+      </p>
+
+      <div class="album-meta-tags">
+        <span class="album-tag">TEMAS ORIGINALES</span>
+        <span class="album-tag">POP-ROCK ESPAÑOL</span>
+        <span class="album-tag">LANZAMIENTO PRÓXIMAMENTE</span>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: inherit;">
+        <a href="https://open.spotify.com/intl-es/artist/4sl0fBiCtedbhTGdTsMfWd" target="_blank" class="btn btn-primary" style="padding: 10px 24px; font-size: 1.2rem;">
+          ESCUCHAR ADELANTO EN SPOTIFY
+        </a>
+        <a href="https://www.instagram.com/norahband/" target="_blank" class="btn btn-secondary" style="padding: 10px 24px; font-size: 1.2rem;">
+          DIARIO DE GRABACIÓN
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 
     <!-- CONCIERTOS -->
     <section id="conciertos">
@@ -1242,16 +1450,7 @@
         </a>
       </div>
 
-      <!-- FORMULARIO RÁPIDO QUE ABRE EL CORREO REDACTADO -->
-      <form class="booking-form" onsubmit="enviarPorMail(event)">
-        <input type="text" id="form-nombre" placeholder="Nombre o Sala / Evento" required>
-        <input type="text" id="form-fecha" placeholder="Fecha propuesta (ej: 15 de Octubre)">
-        <textarea id="form-mensaje" rows="4" placeholder="Cuéntanos los detalles del bolo (lugar, horario, formato...)"
-          class="form-group-full" required></textarea>
-        <button type="submit" class="btn btn-primary btn-submit form-group-full">ENVIAR VÍA EMAIL</button>
-      </form>
-    </section>
-
+      
     <footer>
       <div style="display: flex; gap: 20px; align-items: center;">
         <a href="https://www.instagram.com/norahband/" target="_blank"
