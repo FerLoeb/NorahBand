@@ -4,10 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>NORAH BAND | Música en Directo</title>
+  <title>NORAH BAND</title>
   <!-- ICONO DE LA PESTAÑA (FAVICON) -->
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0a0a'/><text y='78' x='50' text-anchor='middle' font-size='75' font-weight='900' font-family='sans-serif' fill='%23eb4426'>N</text></svg>">
+  <link rel="icon" type="image/png" href="img/Norahpng.png">
 
   <!-- Tipografías de cartel rock / brutalistas -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +56,36 @@
       background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
+    /* LOGO DE LA BARRA DE NAVEGACIÓN */
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .site-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* LOGO GRANDE DEL HERO (PORTADA) */
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .hero-logo-img {
+      max-width: 520px;
+      width: 85%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.8));
+    }
+
     /* Resplandor lateral cálido */
     .glow-overlay {
       position: fixed;
@@ -88,17 +117,13 @@
       width: 100%;
     }
 
-    .logo-link {
-      display: inline-flex;
-      align-items: center;
+    .logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.2rem;
+      color: var(--orange);
       text-decoration: none;
-    }
-
-    .site-logo {
-      height: 44px;
-      width: auto;
-      display: block;
-      object-fit: contain;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     .nav-links {
@@ -121,37 +146,22 @@
       color: var(--orange);
     }
 
-    /* HERO: LOGO Y PORTADA */
+    /* HERO */
     .hero {
       text-align: center;
-      padding: 45px 0 30px;
-    }
-
-    .hero-logo-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-
-    .hero-logo-img {
-      max-width: 500px;
-      width: 85%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.85));
+      padding: 40px 0 20px;
     }
 
     .hero-meta {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin-top: 15px;
-      margin-bottom: 30px;
+      gap: 8px;
+      margin-top: 20px;
+      margin-bottom: 35px;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.65rem;
-      letter-spacing: 2.5px;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
       color: #dfdbd4;
     }
 
@@ -251,6 +261,147 @@
     .btn-secondary:hover {
       border-color: var(--text-white);
       background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* =========================================
+       SECCIÓN PRÓXIMO DISCO (EN GRABACIÓN)
+       ========================================= */
+    .album-promo-section {
+      margin: 50px 0 60px;
+    }
+
+    .album-card {
+      background: linear-gradient(135deg, #161413 0%, #0e0d0c 100%);
+      border: 2px solid var(--orange);
+      border-radius: 8px;
+      padding: 35px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 35px;
+      align-items: center;
+      box-shadow: 0 12px 35px rgba(235, 68, 38, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Vinilo giratorio */
+    .vinyl-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #111 0%, #1a1817 28%, #0a0909 30%, #1c1a19 45%, #0a0909 47%, #181615 65%, #090808 100%);
+      border: 2px solid #2e2a27;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin-vinyl 14s linear infinite;
+    }
+
+    .vinyl-label {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid #0b0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: #fff;
+      position: relative;
+    }
+
+    .vinyl-label::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: #0b0a0a;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    @keyframes spin-vinyl {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(235, 68, 38, 0.15);
+      border: 1px solid var(--orange);
+      color: var(--orange-bright);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--orange);
+      animation: blink-rec 1.2s infinite ease-in-out;
+    }
+
+    @keyframes blink-rec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .album-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .album-desc {
+      color: #cfc9c2;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      max-width: 600px;
+    }
+
+    .album-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .album-tag {
+      background: #1f1c1a;
+      border: 1px solid #332e2b;
+      color: var(--text-muted);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 3px;
     }
 
     /* ENCABEZADOS DE SECCIÓN */
@@ -368,12 +519,8 @@
     }
 
     @keyframes pulse-soldout {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.04);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
     .badge-cancelled {
@@ -399,7 +546,9 @@
       text-decoration-thickness: 3px;
     }
 
-    /* REPERTORIO ESTILO SETLIST VINTAGE */
+    /* =========================================
+       REPERTORIO ESTILO SETLIST VINTAGE (PC & GENERAL)
+       ========================================= */
     .repertoire-wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -430,6 +579,7 @@
       scrollbar-color: var(--orange) rgba(255, 255, 255, 0.03);
     }
 
+    /* Scrollbar personalizada oscura (elimina el blanco de Windows) */
     .song-list::-webkit-scrollbar {
       width: 5px;
     }
@@ -448,6 +598,7 @@
       background: var(--orange-bright);
     }
 
+    /* Filas de canción estilizadas */
     .song-item {
       background: rgba(20, 19, 18, 0.7);
       border: 1px solid #1f1d1b;
@@ -486,50 +637,11 @@
       letter-spacing: 0.5px;
     }
 
-    /* FORMULARIO DE CONTRATACIÓN */
+    /* FORMULARIO Y CONTRATACIÓN */
     .booking-section {
       margin-bottom: 80px;
     }
 
-    .booking-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      background: var(--card-bg);
-      padding: 30px;
-      border: 1px solid var(--border-grunge);
-      border-radius: 6px;
-    }
-
-    .form-group-full {
-      grid-column: 1 / -1;
-    }
-
-    .booking-form input,
-    .booking-form textarea {
-      width: 100%;
-      background: #0a0909;
-      border: 1px solid #383430;
-      color: #fff;
-      padding: 14px;
-      font-family: inherit;
-      border-radius: 4px;
-    }
-
-    .booking-form input:focus,
-    .booking-form textarea:focus {
-      outline: none;
-      border-color: var(--orange);
-    }
-
-    .btn-submit {
-      width: 100%;
-      border: none;
-      padding: 16px;
-      font-size: 1.6rem;
-    }
-
-    /* CONTACTO DIRECTO (WHATSAPP & EMAIL) */
     .contact-channels {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -702,6 +814,7 @@
     footer {
       border-top: 1px solid #1f1d1b;
       padding: 35px 0;
+      margin-top: 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -714,8 +827,46 @@
        REGLAS EXCLUSIVAS PARA MÓVIL (PANTALLAS <= 768px)
        ========================================= */
     @media (max-width: 768px) {
+      .album-card {
+        grid-template-columns: 1fr !important;
+        text-align: center !important;
+        padding: 25px 18px !important;
+        gap: 22px !important;
+      }
+
+      .vinyl-wrap {
+        width: 160px !important;
+        height: 160px !important;
+      }
+
+      .album-title {
+        font-size: 2rem !important;
+      }
+
+      .album-meta-tags {
+        justify-content: center !important;
+      }
+
       .glow-overlay {
         display: none !important;
+      }
+
+      .song-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 3px !important;
+        padding: 10px 14px !important;
+      }
+
+      .song-item span:first-child {
+        white-space: normal !important;
+        line-height: 1.25 !important;
+      }
+
+      .song-artist {
+        text-align: left !important;
+        white-space: normal !important;
+        font-size: 0.78rem !important;
       }
 
       .container {
@@ -731,8 +882,8 @@
         padding: 16px 0 !important;
       }
 
-      .site-logo {
-        height: 36px !important;
+      nav .logo {
+        font-size: 2.2rem !important;
       }
 
       nav ul,
@@ -764,7 +915,7 @@
 
       .hero-meta {
         font-size: 1.15rem !important;
-        gap: 5px !important;
+        gap: 6px !important;
         margin-top: 10px !important;
         margin-bottom: 22px !important;
       }
@@ -802,10 +953,6 @@
         gap: 12px !important;
       }
 
-      .booking-form {
-        grid-template-columns: 1fr !important;
-      }
-
       .repertoire-wrapper {
         grid-template-columns: 1fr !important;
         gap: 35px !important;
@@ -813,25 +960,6 @@
 
       .song-list {
         max-height: 380px !important;
-      }
-
-      /* Ajuste de canciones en móvil para que no se recorten */
-      .song-item {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 3px !important;
-        padding: 10px 14px !important;
-      }
-
-      .song-item span:first-child {
-        white-space: normal !important;
-        line-height: 1.25 !important;
-      }
-
-      .song-artist {
-        text-align: left !important;
-        white-space: normal !important;
-        font-size: 0.78rem !important;
       }
 
       .insta-grid {
@@ -843,7 +971,6 @@
         align-items: flex-start !important;
       }
 
-      /* Line-up de 4 integrantes compacto en móvil */
       #quienes-somos>div[style*="display: flex"] {
         gap: 6px !important;
         padding: 14px 8px !important;
@@ -876,23 +1003,20 @@
   <div class="glow-overlay"></div>
 
   <div class="container">
-    <!-- BARRA DE NAVEGACIÓN -->
     <nav>
-      <a href="#" class="logo-link">
-        <img src="img/logo.png" alt="NORAH" class="site-logo">
-      </a>
+      <a href="#" class="logo">NORAH</a>
       <ul class="nav-links">
+        <li><a href="#nuevo-disco">Nuevo Disco</a></li>
         <li><a href="#conciertos">Conciertos</a></li>
-        <li><a href="#quienes-somos">La Banda</a></li>
         <li><a href="#repertorio">Repertorio</a></li>
         <li><a href="#contratacion">Contratación</a></li>
+        <li><a href="#quienes-somos">La Banda</a></li>
       </ul>
     </nav>
 
-    <!-- PORTADA / HERO -->
     <header class="hero">
       <div class="hero-logo-wrap">
-        <img src="img/logo.png" alt="NORAH Band" class="hero-logo-img">
+        <img src="img/Norahpng.png" alt="NORAH Band" class="hero-logo-img">
       </div>
 
       <div class="hero-meta">
@@ -920,6 +1044,48 @@
       </div>
     </header>
 
+    <!-- PRÓXIMO DISCO (EN GRABACIÓN) -->
+    <section id="nuevo-disco" class="album-promo-section">
+      <div class="album-card">
+
+        <!-- VINILO GIRATORIO -->
+        <div class="vinyl-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-label"></div>
+          </div>
+        </div>
+
+        <!-- INFORMACIÓN DEL DISCO -->
+        <div>
+          <div class="rec-badge">
+            <span class="rec-dot"></span> EN EL ESTUDIO • GRABANDO
+          </div>
+
+          <h2 class="album-title">PRÓXIMO DISCO EN CAMINO</h2>
+
+          <p class="album-desc">
+            Estamos en el estudio dando forma a nuestros propios temas. Muy pronto primeros adelantos, SÍGUENOS EN INSTAGRAM PARA NO PERDERTE NADA.
+          </p>
+
+          <div class="album-meta-tags">
+            <span class="album-tag">TEMAS ORIGINALES</span>
+            <span class="album-tag">POP-ROCK ESPAÑOL</span>
+            <span class="album-tag">LANZAMIENTO PRÓXIMAMENTE</span>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: inherit;">
+            <a href="https://open.spotify.com/intl-es/artist/4sl0fBiCtedbhTGdTsMfWd" target="_blank" class="btn btn-primary" style="padding: 10px 24px; font-size: 1.2rem;">
+              ESCUCHAR ADELANTO EN SPOTIFY
+            </a>
+            <a href="https://www.instagram.com/norahband/" target="_blank" class="btn btn-secondary" style="padding: 10px 24px; font-size: 1.2rem;">
+              DIARIO DE GRABACIÓN
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- CONCIERTOS -->
     <section id="conciertos">
       <div class="section-title-wrap">
@@ -935,7 +1101,7 @@
       <div id="lista-pasados" class="concerts-grid past-grid"></div>
     </section>
 
-    <!-- SECCIÓN LINE-UP -->
+    <!-- SECCIÓN LINE-UP BLINDADA (4 EN LÍNEA FIJOS) -->
     <section id="quienes-somos" style="margin-top: 50px;">
       <div class="section-title-wrap">
         <h2 class="section-title">LINE-UP <span>/ INTEGRANTES</span></h2>
@@ -971,7 +1137,7 @@
             ALEX</h4>
           <span
             style="font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; color: #eb4426; letter-spacing: 1px; margin-top: 3px;">GUITARRA
-            & COROS</span>
+          </span>
         </div>
 
         <!-- INTEGRANTE 3 -->
@@ -993,7 +1159,7 @@
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;">
           <div
             style="width: 75px; height: 75px; border-radius: 50%; border: 2px solid #eb4426; overflow: hidden; margin-bottom: 10px; box-shadow: 0 0 10px rgba(235,68,38,0.3); background: #000;">
-            <img src="img/Guille.jpeg" alt="Batería"
+            <img src="img/Guille.jpg" alt="Batería"
               style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(120%); display: block;">
           </div>
           <h4
@@ -1011,7 +1177,6 @@
       <div class="section-title-wrap">
         <h2 class="section-title">NUESTRO <span>REPERTORIO</span></h2>
       </div>
-
       <div class="repertoire-wrapper">
         <!-- POP-ROCK ESPAÑOL -->
         <div class="repertoire-col">
@@ -1023,68 +1188,51 @@
             <li class="song-item"><span>Zapatillas</span> <span class="song-artist">El Canto Del Loco</span></li>
             <li class="song-item"><span>Peter Pan</span> <span class="song-artist">El Canto Del Loco</span></li>
             <li class="song-item"><span>Volverá</span> <span class="song-artist">El Canto Del Loco</span></li>
-            <li class="song-item"><span>Volver a Disfrutar</span> <span class="song-artist">El Canto Del Loco</span>
-            </li>
+            <li class="song-item"><span>Volver a Disfrutar</span> <span class="song-artist">El Canto Del Loco</span></li>
             <li class="song-item"><span>Besos</span> <span class="song-artist">El Canto Del Loco</span></li>
-            <li class="song-item"><span>Una Foto en Blanco y Negro</span> <span class="song-artist">El Canto Del
-                Loco</span></li>
+            <li class="song-item"><span>Una Foto en Blanco y Negro</span> <span class="song-artist">El Canto Del Loco</span></li>
             <li class="song-item"><span>Princesas</span> <span class="song-artist">Pereza</span></li>
             <li class="song-item"><span>Lady Madrid</span> <span class="song-artist">Pereza</span></li>
-            <li class="song-item"><span>Soldadito Marinero</span> <span class="song-artist">Fito y Fitipaldis</span>
-            </li>
-            <li class="song-item"><span>Por la Boca Vive el Pez</span> <span class="song-artist">Fito y
-                Fitipaldis</span></li>
-            <li class="song-item"><span>La Casa por el Tejado</span> <span class="song-artist">Fito y
-                Fitipaldis</span></li>
-            <li class="song-item"><span>Antes de que Cuente Diez</span> <span class="song-artist">Fito y
-                Fitipaldis</span></li>
+            <li class="song-item"><span>Soldadito Marinero</span> <span class="song-artist">Fito y Fitipaldis</span></li>
+            <li class="song-item"><span>Por la Boca Vive el Pez</span> <span class="song-artist">Fito y Fitipaldis</span></li>
+            <li class="song-item"><span>La Casa por el Tejado</span> <span class="song-artist">Fito y Fitipaldis</span></li>
+            <li class="song-item"><span>Antes de que Cuente Diez</span> <span class="song-artist">Fito y Fitipaldis</span></li>
             <li class="song-item"><span>Whisky Barato</span> <span class="song-artist">Fito y Fitipaldis</span></li>
             <li class="song-item"><span>Garabatos</span> <span class="song-artist">Fito y Fitipaldis</span></li>
             <li class="song-item"><span>En el Barro</span> <span class="song-artist">Fito y Fitipaldis</span></li>
             <li class="song-item"><span>Carolina</span> <span class="song-artist">M-Clan</span></li>
             <li class="song-item"><span>Por la Raja de Tu Falda</span> <span class="song-artist">Estopa</span></li>
             <li class="song-item"><span>Como Camarón</span> <span class="song-artist">Estopa</span></li>
-            <li class="song-item"><span>La Vereda de la Puerta de Atrás</span> <span
-                class="song-artist">Extremoduro</span></li>
+            <li class="song-item"><span>La Vereda de la Puerta de Atrás</span> <span class="song-artist">Extremoduro</span></li>
             <li class="song-item"><span>Si Te Vas...</span> <span class="song-artist">Extremoduro</span></li>
             <li class="song-item"><span>Devuélveme a Mi Chica</span> <span class="song-artist">Hombres G</span></li>
             <li class="song-item"><span>Voy a Pasármelo Bien</span> <span class="song-artist">Hombres G</span></li>
-            <li class="song-item"><span>Puedes Contar Conmigo</span> <span class="song-artist">La Oreja de Van
-                Gogh</span></li>
+            <li class="song-item"><span>Puedes Contar Conmigo</span> <span class="song-artist">La Oreja de Van Gogh</span></li>
             <li class="song-item"><span>La Playa</span> <span class="song-artist">La Oreja de Van Gogh</span></li>
             <li class="song-item"><span>El Universo Sobre Mí</span> <span class="song-artist">Amaral</span></li>
-            <li class="song-item"><span>Marta, Sebas, Guille y los Demás</span> <span class="song-artist">Amaral</span>
-            </li>
+            <li class="song-item"><span>Marta, Sebas, Guille y los Demás</span> <span class="song-artist">Amaral</span></li>
             <li class="song-item"><span>Los Perros</span> <span class="song-artist">Arde Bogotá</span></li>
             <li class="song-item"><span>La Salvación</span> <span class="song-artist">Arde Bogotá</span></li>
-            <li class="song-item"><span>El Fin del Mundo</span> <span class="song-artist">La La Love You /
-                Axolotes</span></li>
+            <li class="song-item"><span>El Fin del Mundo</span> <span class="song-artist">La La Love You / Axolotes</span></li>
             <li class="song-item"><span>Física o Química</span> <span class="song-artist">Despistaos</span></li>
-            <li class="song-item"><span>Hablar, Hablar, Hablar...</span> <span class="song-artist">Los Zigarros</span>
-            </li>
-            <li class="song-item"><span>Dispárame</span> <span class="song-artist">Los Zigarros / Aurora García</span>
-            </li>
+            <li class="song-item"><span>Hablar, Hablar, Hablar...</span> <span class="song-artist">Los Zigarros</span></li>
+            <li class="song-item"><span>Dispárame</span> <span class="song-artist">Los Zigarros / Aurora García</span></li>
             <li class="song-item"><span>Dentro de la Ley</span> <span class="song-artist">Los Zigarros</span></li>
             <li class="song-item"><span>Mis Amigos</span> <span class="song-artist">Los Zigarros</span></li>
-            <li class="song-item"><span>Flaca / La Flaca</span> <span class="song-artist">Calamaro / Jarabe de
-                Palo</span></li>
+            <li class="song-item"><span>Flaca / La Flaca</span> <span class="song-artist">Calamaro / Jarabe de Palo</span></li>
             <li class="song-item"><span>Eso Que Tú Me Das</span> <span class="song-artist">Jarabe de Palo</span></li>
             <li class="song-item"><span>Clavado en un Bar</span> <span class="song-artist">Maná</span></li>
             <li class="song-item"><span>En el Muelle de San Blas</span> <span class="song-artist">Maná</span></li>
-            <li class="song-item"><span>Mucho Mejor</span> <span class="song-artist">Los Rodríguez / Coque
-                Malla</span></li>
+            <li class="song-item"><span>Mucho Mejor</span> <span class="song-artist">Los Rodríguez / Coque Malla</span></li>
             <li class="song-item"><span>Salta!!!</span> <span class="song-artist">Tequila</span></li>
             <li class="song-item"><span>No Puedo Vivir Sin Ti</span> <span class="song-artist">Los Ronaldos</span></li>
-            <li class="song-item"><span>El Secreto de las Tortugas</span> <span class="song-artist">Maldita Nerea</span>
-            </li>
+            <li class="song-item"><span>El Secreto de las Tortugas</span> <span class="song-artist">Maldita Nerea</span></li>
             <li class="song-item"><span>Tenía Tanto Que Darte</span> <span class="song-artist">Nena Daconte</span></li>
-            <li class="song-item"><span>En Qué Estrella Estará</span> <span class="song-artist">Nena Daconte</span>
-            </li>
+            <li class="song-item"><span>En Qué Estrella Estará</span> <span class="song-artist">Nena Daconte</span></li>
             <li class="song-item"><span>Me Muero</span> <span class="song-artist">La Quinta Estación</span></li>
             <li class="song-item"><span>Que Te Quería</span> <span class="song-artist">La Quinta Estación</span></li>
             <li class="song-item"><span>Cero</span> <span class="song-artist">Dani Martín</span></li>
-            <li class="song-item"><span>El Último Día de Nuestras Vidas</span> <span class="song-artist">Dani
-                Martín</span></li>
+            <li class="song-item"><span>El Último Día de Nuestras Vidas</span> <span class="song-artist">Dani Martín</span></li>
             <li class="song-item"><span>Tocado y Hundido</span> <span class="song-artist">Melendi</span></li>
             <li class="song-item"><span>Caminando por la Vida</span> <span class="song-artist">Melendi</span></li>
             <li class="song-item"><span>Barbie de Extrarradio</span> <span class="song-artist">Melendi</span></li>
@@ -1094,13 +1242,11 @@
             <li class="song-item"><span>En la Casa de Inés</span> <span class="song-artist">Guaraná</span></li>
             <li class="song-item"><span>Pan y Mantequilla</span> <span class="song-artist">Efecto Pasillo</span></li>
             <li class="song-item"><span>A Dios Le Pido</span> <span class="song-artist">Juanes</span></li>
-            <li class="song-item"><span>Colgando en Tus Manos</span> <span class="song-artist">Carlos Baute / Marta
-                Sánchez</span></li>
+            <li class="song-item"><span>Colgando en Tus Manos</span> <span class="song-artist">Carlos Baute / Marta Sánchez</span></li>
             <li class="song-item"><span>Corazón Partío</span> <span class="song-artist">Alejandro Sanz</span></li>
             <li class="song-item"><span>Ave María</span> <span class="song-artist">David Bisbal</span></li>
             <li class="song-item"><span>SUPERESTRELLA</span> <span class="song-artist">Aitana</span></li>
-            <li class="song-item"><span>Me Has Invitado a Bailar</span> <span class="song-artist">Dani Fernández</span>
-            </li>
+            <li class="song-item"><span>Me Has Invitado a Bailar</span> <span class="song-artist">Dani Fernández</span></li>
             <li class="song-item"><span>Mi Nena</span> <span class="song-artist">Walls</span></li>
             <li class="song-item"><span>Haz Lo Que Quieras Conmigo</span> <span class="song-artist">Walls</span></li>
             <li class="song-item"><span>Un Beso y Una Flor</span> <span class="song-artist">Malmö 040</span></li>
@@ -1110,10 +1256,8 @@
             <li class="song-item"><span>Huracán (Activa la Bomba)</span> <span class="song-artist">KIRAZ</span></li>
             <li class="song-item"><span>Baile Inolvidable</span> <span class="song-artist">MINIVER</span></li>
             <li class="song-item"><span>Ya No Quiero Rosas</span> <span class="song-artist">Denisa Partene</span></li>
-            <li class="song-item"><span>Vivir Así Es Morir de Amor</span> <span class="song-artist">Camilo Sesto</span>
-            </li>
-            <li class="song-item"><span>Si Antes Te Hubiera Conocido</span> <span class="song-artist">Karol G</span>
-            </li>
+            <li class="song-item"><span>Vivir Así Es Morir de Amor</span> <span class="song-artist">Camilo Sesto</span></li>
+            <li class="song-item"><span>Si Antes Te Hubiera Conocido</span> <span class="song-artist">Karol G</span></li>
             <li class="song-item"><span>Cumpleaños Feliz</span> <span class="song-artist">Parchís</span></li>
           </ul>
         </div>
@@ -1138,18 +1282,15 @@
             <li class="song-item"><span>Zombie</span> <span class="song-artist">The Cranberries / YUNGBLUD</span></li>
             <li class="song-item"><span>Somewhere Only We Know</span> <span class="song-artist">Keane</span></li>
             <li class="song-item"><span>Iris</span> <span class="song-artist">The Goo Goo Dolls</span></li>
-            <li class="song-item"><span>Have You Ever Seen The Rain</span> <span class="song-artist">Creedence
-                Clearwater</span></li>
+            <li class="song-item"><span>Have You Ever Seen The Rain</span> <span class="song-artist">Creedence Clearwater</span></li>
             <li class="song-item"><span>Shut Up and Dance</span> <span class="song-artist">WALK THE MOON</span></li>
             <li class="song-item"><span>Demons</span> <span class="song-artist">Imagine Dragons</span></li>
-            <li class="song-item"><span>Blank Space / Stand By Me</span> <span class="song-artist">Imagine
-                Dragons</span></li>
+            <li class="song-item"><span>Blank Space / Stand By Me</span> <span class="song-artist">Imagine Dragons</span></li>
             <li class="song-item"><span>Rolling in the Deep</span> <span class="song-artist">Adele</span></li>
             <li class="song-item"><span>This Love</span> <span class="song-artist">Maroon 5</span></li>
             <li class="song-item"><span>She Will Be Loved</span> <span class="song-artist">Maroon 5</span></li>
             <li class="song-item"><span>Locked Out of Heaven</span> <span class="song-artist">Bruno Mars</span></li>
-            <li class="song-item"><span>Uptown Funk</span> <span class="song-artist">Mark Ronson / Bruno Mars</span>
-            </li>
+            <li class="song-item"><span>Uptown Funk</span> <span class="song-artist">Mark Ronson / Bruno Mars</span></li>
             <li class="song-item"><span>Grenade</span> <span class="song-artist">Bruno Mars</span></li>
             <li class="song-item"><span>Just the Way You Are</span> <span class="song-artist">Bruno Mars</span></li>
             <li class="song-item"><span>The Lazy Song</span> <span class="song-artist">Bruno Mars</span></li>
@@ -1159,10 +1300,8 @@
             <li class="song-item"><span>Beat It</span> <span class="song-artist">Michael Jackson</span></li>
             <li class="song-item"><span>I Will Survive</span> <span class="song-artist">Gloria Gaynor</span></li>
             <li class="song-item"><span>Dancing Queen</span> <span class="song-artist">ABBA</span></li>
-            <li class="song-item"><span>Gimme! Gimme! Gimme!</span> <span class="song-artist">ABBA / Mamma Mia</span>
-            </li>
-            <li class="song-item"><span>Walking On Sunshine</span> <span class="song-artist">Katrina & The
-                Waves</span></li>
+            <li class="song-item"><span>Gimme! Gimme! Gimme!</span> <span class="song-artist">ABBA / Mamma Mia</span></li>
+            <li class="song-item"><span>Walking On Sunshine</span> <span class="song-artist">Katrina & The Waves</span></li>
             <li class="song-item"><span>Wannabe</span> <span class="song-artist">Spice Girls</span></li>
             <li class="song-item"><span>Love Me Again</span> <span class="song-artist">John Newman</span></li>
             <li class="song-item"><span>Crazy</span> <span class="song-artist">Gnarls Barkley</span></li>
@@ -1177,40 +1316,24 @@
             <li class="song-item"><span>If I Ain't Got You</span> <span class="song-artist">Alicia Keys</span></li>
             <li class="song-item"><span>Gravity</span> <span class="song-artist">John Mayer</span></li>
             <li class="song-item"><span>The One That Got Away</span> <span class="song-artist">Katy Perry</span></li>
-            <li class="song-item"><span>Last Friday Night (T.G.I.F.)</span> <span class="song-artist">Katy Perry</span>
-            </li>
+            <li class="song-item"><span>Last Friday Night (T.G.I.F.)</span> <span class="song-artist">Katy Perry</span></li>
             <li class="song-item"><span>Price Tag</span> <span class="song-artist">Jessie J</span></li>
             <li class="song-item"><span>Try</span> <span class="song-artist">P!nk</span></li>
             <li class="song-item"><span>Best Song Ever</span> <span class="song-artist">One Direction</span></li>
             <li class="song-item"><span>Can We Dance</span> <span class="song-artist">The Vamps</span></li>
-            <li class="song-item"><span>Baila (Sexy Thing) / Baila Morena</span> <span
-                class="song-artist">Zucchero</span></li>
-            <li class="song-item"><span>I'd Rather Go Blind</span> <span class="song-artist">Beth Hart / Joe
-                Bonamassa</span></li>
+            <li class="song-item"><span>Baila (Sexy Thing) / Baila Morena</span> <span class="song-artist">Zucchero</span></li>
+            <li class="song-item"><span>I'd Rather Go Blind</span> <span class="song-artist">Beth Hart / Joe Bonamassa</span></li>
             <li class="song-item"><span>Greased Lightnin'</span> <span class="song-artist">Grease OST</span></li>
             <li class="song-item"><span>Summer Nights</span> <span class="song-artist">Grease OST</span></li>
             <li class="song-item"><span>What's New Scooby-Doo?</span> <span class="song-artist">Simple Plan</span></li>
             <li class="song-item"><span>Leave It All To Me</span> <span class="song-artist">iCarly Theme</span></li>
-            <li class="song-item"><span>Será un día fenomenal</span> <span class="song-artist">Phineas y Ferb</span>
-            </li>
-            <li class="song-item"><span>All I Want for Christmas Is You</span> <span class="song-artist">Mariah
-                Carey</span></li>
-            <li class="song-item"><span>Santa Claus Is Comin' to Town</span> <span class="song-artist">Mariah
-                Carey</span></li>
+            <li class="song-item"><span>Será un día fenomenal</span> <span class="song-artist">Phineas y Ferb</span></li>
+            <li class="song-item"><span>All I Want for Christmas Is You</span> <span class="song-artist">Mariah Carey</span></li>
+            <li class="song-item"><span>Santa Claus Is Comin' to Town</span> <span class="song-artist">Mariah Carey</span></li>
             <li class="song-item"><span>Last Christmas</span> <span class="song-artist">Wham!</span></li>
             <li class="song-item"><span>Jingle Bell Rock</span> <span class="song-artist">Bobby Helms</span></li>
           </ul>
         </div>
-      </div>
-
-      <!-- REPRODUCTOR OFICIAL DE SPOTIFY DE NORAH -->
-      <div
-        style="margin-top: 35px; border-radius: 12px; overflow: hidden; border: 1px solid #2a2624; box-shadow: 0 8px 25px rgba(0,0,0,0.6);">
-        <iframe style="border-radius:12px; display: block;"
-          src="https://open.spotify.com/embed/artist/4sl0fBiCtedbhTGdTsMfWd?utm_source=generator&theme=0" width="100%"
-          height="152" frameBorder="0" allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
-        </iframe>
       </div>
 
       <!-- SECCIÓN VISUAL INSTAGRAM FEED -->
@@ -1257,6 +1380,16 @@
 
     </section>
 
+    <!-- REPRODUCTOR OFICIAL DE SPOTIFY DE NORAH -->
+    <div
+      style="margin-top: 35px; border-radius: 12px; overflow: hidden; border: 1px solid #2a2624; box-shadow: 0 8px 25px rgba(0,0,0,0.6);">
+      <iframe style="border-radius:12px; display: block;"
+        src="https://open.spotify.com/embed/artist/4sl0fBiCtedbhTGdTsMfWd?utm_source=generator&theme=0" width="100%"
+        height="152" frameBorder="0" allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+      </iframe>
+    </div>
+
     <!-- CONTRATACIÓN & CONTACTO -->
     <section id="contratacion" class="booking-section">
       <div class="section-title-wrap">
@@ -1285,18 +1418,8 @@
           </div>
         </a>
       </div>
-
-      <!-- FORMULARIO RÁPIDO QUE ABRE EL CORREO REDACTADO -->
-      <form class="booking-form" onsubmit="enviarPorMail(event)">
-        <input type="text" id="form-nombre" placeholder="Nombre o Sala / Evento" required>
-        <input type="text" id="form-fecha" placeholder="Fecha propuesta (ej: 15 de Octubre)">
-        <textarea id="form-mensaje" rows="4" placeholder="Cuéntanos los detalles del bolo (lugar, horario, formato...)"
-          class="form-group-full" required></textarea>
-        <button type="submit" class="btn btn-primary btn-submit form-group-full">ENVIAR VÍA EMAIL</button>
-      </form>
     </section>
 
-    <!-- PIE DE PÁGINA -->
     <footer>
       <div style="display: flex; gap: 20px; align-items: center;">
         <a href="https://www.instagram.com/norahband/" target="_blank"
@@ -1311,25 +1434,6 @@
   <!-- SCRIPT DE CONEXIÓN CON GOOGLE SHEETS -->
   <script>
     const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0RW3j5VJ-5POrg1IfjQk1Eg4OLwcu8ApwQkwV0aY34p-N9BV_IUGo1Wgcpsgdx5N1d9oC5Kq-SZAf/pub?output=csv';
-
-    function enviarPorMail(e) {
-      e.preventDefault();
-
-      const emailDestino = 'nooraahband@gmail.com';
-      const nombre = document.getElementById('form-nombre').value;
-      const fecha = document.getElementById('form-fecha').value || 'Por definir';
-      const mensaje = document.getElementById('form-mensaje').value;
-
-      const asunto = encodeURIComponent(`Contratación NORAH - ${nombre}`);
-      const cuerpo = encodeURIComponent(`Hola NORAH,\n\nSoy: ${nombre}\nFecha propuesta: ${fecha}\n\nDetalles del evento:\n${mensaje}`);
-
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailDestino}&su=${asunto}&body=${cuerpo}`;
-      const ventana = window.open(gmailUrl, '_blank');
-
-      if (!ventana || ventana.closed || typeof ventana.closed === 'undefined') {
-        window.location.href = `mailto:${emailDestino}?subject=${asunto}&body=${cuerpo}`;
-      }
-    }
 
     async function cargarFechasDesdeSheets() {
       const contProximos = document.getElementById('lista-proximos');
